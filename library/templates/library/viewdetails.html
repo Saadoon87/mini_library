@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ book.title }} - Details</title>
+  </head>
+  <body>
+    <h1>Book Name: {{ book.title }}</h1>
+    <br />
+    <h1>Book Author: {{ book.author }}</h1>
+    <br />
+    <h1>Book Stock: {{ book.stock }}</h1>
+    <br />
+    {% if book.stock == 0 %}
+      <form action="{% url 'borrow' book.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" disabled>Borrow Book</button>
+      </form>
+    {% else %}
+      <form action="{% url 'borrow' book.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Borrow Book</button>
+      </form>
+    {% endif %}
+    <form action="{% url 'return' book.id %}" method="post">
+      {% csrf_token %}
+      <button type="submit">Return Book</button>
+    </form>
+  </body>
+</html>

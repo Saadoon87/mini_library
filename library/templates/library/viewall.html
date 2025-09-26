@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Books</title>
+  </head>
+  <body>
+    <h1>All Books</h1>
+    {% for item in book %}
+      <h2>Book Name: {{ item.title }}</h2>
+      <br />
+      <a href="{% url 'details' item.id %}">Book Details</a>
+      <hr />
+    {% endfor %}
+  </body>
+</html>
